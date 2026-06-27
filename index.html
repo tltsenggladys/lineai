@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>頂尖學者研究構想工作台</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="hero" aria-labelledby="page-title">
+      <div>
+        <p class="eyebrow">Top 2% Scholar Research Lab</p>
+        <h1 id="page-title">研究構想生成工作台</h1>
+        <p class="lead">
+          持續放入 research idea，系統會以頂尖學者視角整理 SSCI Q1 論文、國科會、教學實踐與個案研究提案雛形。
+        </p>
+      </div>
+      <div class="hero-card">
+        <span>一次生成</span>
+        <strong>5</strong>
+        <span>篇 SSCI Q1 等級研究設計</span>
+      </div>
+    </section>
+
+    <section class="idea-panel" aria-labelledby="idea-title">
+      <div class="panel-header">
+        <h2 id="idea-title">輸入 Research Idea</h2>
+        <p>可輸入中文或英文主題、研究場域、變項、資料來源或想投稿的領域。</p>
+      </div>
+      <label for="idea-input" class="sr-only">Research idea</label>
+      <textarea id="idea-input" placeholder="例如：生成式 AI 對大學生自我調整學習、學習投入與職涯焦慮的影響"></textarea>
+      <div class="actions">
+        <button id="generate-btn" type="button">產生研究提案</button>
+        <button id="save-btn" type="button" class="secondary">儲存構想</button>
+      </div>
+      <div class="idea-history" aria-live="polite">
+        <h3>已放入的 Research Ideas</h3>
+        <ul id="idea-list"></ul>
+      </div>
+    </section>
+
+    <section class="tabs-card">
+      <div class="tabs" role="tablist" aria-label="提案類型">
+        <button role="tab" aria-selected="true" aria-controls="tab-ssci" id="tab-btn-ssci">SSCI Q1 論文</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-nstc" id="tab-btn-nstc">國科會提案</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-teaching" id="tab-btn-teaching">教學實踐研究</button>
+        <button role="tab" aria-selected="false" aria-controls="tab-case" id="tab-btn-case">個案研究</button>
+      </div>
+
+      <div id="tab-ssci" role="tabpanel" aria-labelledby="tab-btn-ssci" class="tab-panel active">
+        <div class="section-title">
+          <h2>SSCI Q1 品質論文題目與研究設計</h2>
+          <p>每次依輸入主題提供 5 篇可延伸為 Q1 投稿的研究方案，含 outline、理論、方法、操作方式、優缺點與期刊建議。</p>
+        </div>
+        <div id="paper-grid" class="paper-grid"></div>
+      </div>
+
+      <div id="tab-nstc" role="tabpanel" aria-labelledby="tab-btn-nstc" class="tab-panel" hidden>
+        <article class="proposal" id="nstc-output"></article>
+      </div>
+
+      <div id="tab-teaching" role="tabpanel" aria-labelledby="tab-btn-teaching" class="tab-panel" hidden>
+        <article class="proposal" id="teaching-output"></article>
+      </div>
+
+      <div id="tab-case" role="tabpanel" aria-labelledby="tab-btn-case" class="tab-panel" hidden>
+        <article class="proposal" id="case-output"></article>
+      </div>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
